@@ -9,6 +9,9 @@ board = [
     list("RNBQKBNR"),
 ]
 
+board[4][4] = board[6][4]   # copy the piece to its new square
+board[6][4] = "."           # empty the old square
+
 for number, row in enumerate(board):
     print(8 - number, " ".join(row))
 
