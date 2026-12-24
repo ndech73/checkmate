@@ -1,3 +1,13 @@
+def to_position(square):
+    column = "abcdefgh".index(square[0])
+    row = 8 - int(square[1])
+    return row, column
+
+def print_board():
+    for number, row in enumerate(board):
+        print(8 - number, " ".join(row))
+    print("  a b c d e f g h")
+
 board = [
     list("rnbqkbnr"),
     list("pppppppp"),
@@ -9,17 +19,12 @@ board = [
     list("RNBQKBNR"),
 ]
 
-def to_position(square):
-    column = "abcdefgh" .index(square[0])
-    row = 8 - int(square[1])
-    return row, column
+print_board()
 
-print(to_position("e2"))
+start_row, start_col = to_position(input("Move from: "))
+end_row, end_col = to_position(input("Move to: "))
 
-board[4][4] = board[6][4]   # copy the piece to its new square
-board[6][4] = "."           # empty the old square
+board[end_row][end_col] = board[start_row][start_col]
+board[start_row][start_col] = "."
 
-for number, row in enumerate(board):
-    print(8 - number, " ".join(row))
-
-print("  a b c d e f g h")
+print_board()
